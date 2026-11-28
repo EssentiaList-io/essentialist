@@ -1,6 +1,6 @@
 {
   "name": "essentialist",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Headless CRM and outbound sales agent: find business contacts, send sequences, answer replies, book meetings. Paid and sending actions always preview and wait for your yes.",
   "author": { "name": "Essentialist", "email": "keith@essentialist.io" },
   "homepage": "https://agents.essentialist.io",
