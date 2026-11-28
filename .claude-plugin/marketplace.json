@@ -1,0 +1,12 @@
+{
+  "name": "essentialist",
+  "owner": { "name": "Essentialist", "email": "keith@essentialist.io" },
+  "description": "The Essentialist plugin for Claude Code",
+  "plugins": [
+    {
+      "name": "essentialist",
+      "source": "./",
+      "description": "Essentialist MCP server and skill: run outbound sales from Claude Code"
+    }
+  ]
+}

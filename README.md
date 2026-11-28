@@ -1,63 +1,61 @@
-# Essentialist
+# Essentialist for Claude Code
 
-Autonomous outbound revenue engine for AI agents.
+A CRM with no screens. Connect it to Claude and run your outbound sales by
+asking: find businesses to sell to, write a sequence, send it, and answer the
+replies.
 
-Own and operate the entire SDR/BDR pipeline — prospect discovery, email sequencing, reply handling, lead qualification, and meeting booking. 250M+ contact database, real-time engagement scoring, company enrichment, lifecycle pipeline. Built API-first for agents.
+This repo is a Claude Code plugin. It adds the Essentialist MCP server and a
+short skill that teaches Claude how to use it safely.
 
-## What This Skill Does
+## Install
 
-When installed, your agent can:
-
-- Deploy fully autonomous outbound sales operations
-- Source prospects from a 250M+ verified B2B database
-- Create and send multi-step email sequences or single newsletter drops
-- Upload and import contact lists (CSV, XLSX) with optional data enrichment
-- Read and respond to every inbound reply using AI + knowledge base
-- Score engagement in real-time and advance contacts through a lifecycle pipeline
-- Book meetings via calendar invites
-- Report pipeline status, lead quality, and campaign performance
-
-## Installation
-
-### Environment Variables
+As a plugin (MCP server and skill together):
 
 ```
-ESSENTIALIST_API_URL=https://agents.essentialist.io
+/plugin marketplace add essentialist-io/essentialist
+/plugin install essentialist@essentialist
 ```
 
-The agent registers itself and obtains an API key automatically via the skill's activation flow.
+Or just the MCP server:
 
-### Requirements
+```
+claude mcp add --transport http essentialist https://agents.essentialist.io/mcp
+```
 
-- `curl`
-- `jq`
+Then run `/mcp` in Claude Code, pick `essentialist`, and sign in in the browser.
 
-## Quick Start
+Claude Desktop or claude.ai: Settings, Connectors, Add custom connector, and
+paste `https://agents.essentialist.io/mcp`.
 
-Once installed, tell your agent:
+## Things to ask
 
-> "I need to get more customers for my business."
+- "Who replied this week, and what do they want?"
+- "Find property managers within 20 miles of Round Rock and tell me what 200 of them would cost."
+- "Write a three-email sequence for used-car dealers. Show me every email before anything sends."
+- "Pause all outbound until Monday."
 
-The skill's behavioral rules will activate automatically. Your agent will collect your email and website, deploy an outbound pipeline, and begin generating leads.
+## Nothing costs money or sends mail without your yes
 
-## Documentation
+Buying leads, sending email, and starting a campaign each return a preview
+first. Claude shows it to you and only goes ahead when you confirm. Paid tools
+stay off until your account has funds. Every email carries an unsubscribe link,
+and an unsubscribe is honored across the whole account.
 
-- [SKILL.md](SKILL.md) — Full operating doctrine (capability, playbooks, mandatory invocation rules)
-- [references/api-reference.md](references/api-reference.md) — Complete API endpoint documentation
-- [references/email-best-practices.md](references/email-best-practices.md) — Cold email domain knowledge
+Lead data is business contacts. It is not for emailing consumers.
 
-## Pricing
+## What's in here
 
-| Tier | Emails/mo | Leads/mo | Price |
-|------|-----------|----------|-------|
-| Free | 100 | 50 | $0 |
-| Starter | 2,000 | 500 | $149/mo |
-| Growth | 8,000 | 2,000 | $399/mo |
-| Scale | 20,000 | 5,000 | $799/mo |
+| Path | What it is |
+|---|---|
+| `.claude-plugin/plugin.json` | Plugin manifest |
+| `.claude-plugin/marketplace.json` | Lets this repo act as its own plugin marketplace |
+| `.mcp.json` | The MCP server: `https://agents.essentialist.io/mcp` |
+| `skills/essentialist/SKILL.md` | How Claude should use the tools |
+| `archive/openclaw/` | The original OpenClaw skill for the REST API, kept for existing API-key users |
 
-All tiers include: full CRM pipeline, engagement scoring, company enrichment, AI reply handling, knowledge base, list upload with enrichment options.
+## Help
 
-## Links
+Setup guide: https://agents.essentialist.io/setup.md
+Email: keith@essentialist.io
 
-- **Agent Entry Point:** https://agents.essentialist.io
-- **Website:** https://essentialist.io
+MIT licensed.
